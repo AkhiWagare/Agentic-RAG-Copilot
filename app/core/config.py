@@ -10,10 +10,12 @@ class Settings (BaseSettings):
     openai_api_key: str = ""
     tavily_api_key: str = ""
     pinecone_api_key: str = ""
+    groq_api_key: str = ""
     pinecone_index_name: str = "agentic-rag-copilot"
     pinecone_namespace: str = "company-it-kb"
-    embedding_model: str = "text-embedding-3-small"
+    embedding_model: str = "sentence-transformers/all-MiniLM-L6-v2"
     openai_model: str = "gpt-4o-mini"
+    groq_model: str = "openai/gpt-oss-120b"
     top_k: int = 4
     max_retries: int = 1
     admin_api_key: str = ""
