@@ -15,9 +15,12 @@ body {
   color: #edf2f7;
 }
 .shell {
-  min-height: 100vh;
+  /* min-height: 100vh; */
   display: grid;
   grid-template-columns: 270px 1fr 310px;
+
+  height: 100vh;
+  overflow: hidden;
 }
 .sidebar,
 .trace-panel {
@@ -87,6 +90,8 @@ body {
   flex-direction: column;
   min-width: 0;
   background: radial-gradient(circle at top, #141b26 0, #0a0d12 44%);
+
+  min-height: 0;
 }
 .topbar {
   height: 70px;
@@ -115,7 +120,10 @@ body {
 .chat-area {
   flex: 1;
   padding: 36px 7%;
-  overflow: auto;
+  /* overflow: auto; */
+
+  min-height: 0;
+  overflow-y: auto;
 }
 .message {
   display: flex;
@@ -175,6 +183,8 @@ body {
 }
 .composer-wrap {
   padding: 0 7% 30px;
+
+  flex-shrink: 0;
 }
 .examples {
   display: flex;

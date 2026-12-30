@@ -3,6 +3,7 @@ from typing import Literal
 from langchain_openai import ChatOpenAI
 from langchain_groq import ChatGroq
 from langchain_tavily import TavilySearch
+from langchain_tavily._utilities import TavilySearchAPIWrapper
 from langgraph.graph import StateGraph, START, END
 from app.core.config import get_settings
 from app.rag.state import AgentState, RouteDecision, EvidenceGrade
@@ -37,6 +38,7 @@ def web_search_tool ():
             raise RuntimeError("TAVILY_API_KEY is missing!")
 
         _web_search = TavilySearch (
+            api_wrapper=TavilySearchAPIWrapper(tavily_api_key=settings.tavily_api_key),
             max_results = 5,
             topic = "general",
             include_answer = True,
